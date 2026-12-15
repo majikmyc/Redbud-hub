@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+    <script>
+      // Prevent Vite HMR WebSocket errors in Cloud Run / iframe sandbox where HMR is disabled
+      (function () {
+        var NativeWebSocket = window.WebSocket;
+        if (NativeWebSocket) {
+          var ProxiedWebSocket = function (url, protocols) {
+            var isViteHmr =
+              protocols === 'vite-hmr' ||
+              (Array.isArray(protocols) && protocols.indexOf('vite-hmr') !== -1) ||
+              (typeof url === 'string' && (url.indexOf('24678') !== -1 || url.indexOf('vite') !== -1));
+            if (isViteHmr) {
+              var dummy = {
+                url: String(url || ''),
+                readyState: 1,
+                protocol: 'vite-hmr',
+                extensions: '',
+                bufferedAmount: 0,
+                 binaryType: 'blob',
+                onopen: null,
+                onerror: null,
+                onclose: null,
+                onmessage: null,
+                send: function () {},
+                close: function () {},
+                addEventListener: function () {},
+                removeEventListener: function () {},
+                dispatchEvent: function () { return true; }
+              };
+              return dummy;
+            }
+            return protocols !== undefined
+              ? new NativeWebSocket(url, protocols)
+              : new NativeWebSocket(url);
+          };
+          ProxiedWebSocket.prototype = NativeWebSocket.prototype;
+          ProxiedWebSocket.CONNECTING = NativeWebSocket.CONNECTING;
+          ProxiedWebSocket.OPEN = NativeWebSocket.OPEN;
+          ProxiedWebSocket.CLOSING = NativeWebSocket.CLOSING;
+          ProxiedWebSocket.CLOSED = NativeWebSocket.CLOSED;
+          window.WebSocket = ProxiedWebSocket;
+        }
+
+        window.addEventListener('error', function (e) {
+          if (e && e.message && (e.message.indexOf('WebSocket') !== -1 || e.message.indexOf('@vite/client') !== -1)) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+          }
+        }, true);
+
+        window.addEventListener('unhandledrejection', function (e) {
+          if (e && e.reason && String(e.reason).indexOf('WebSocket') !== -1) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+          }
+        }, true);
+      })();
+    </script>
+    <title>RedBud Lawn Maintenance Hub</title>
+    <meta name="description" content="Progressive Web App and Field Business Hub for RedBud Lawn Maintenance LLC in Apopka, FL — bridging Glossia V06 AI Smart Glasses and Galaxy S26 Ultra field quoting with office dispatch." />
+    <meta property="og:title" content="RedBud Lawn Maintenance Hub" />
+    <meta property="og:description" content="Progressive Web App and Field Business Hub for RedBud Lawn Maintenance LLC in Apopka, FL — bridging Glossia V06 AI Smart Glasses and Galaxy S26 Ultra field quoting with office dispatch." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#1c4c2b" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="RedBud Hub" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="/assets/index-CjoNjKLG.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-vOqT7-0X.css">
+  <link rel="manifest" href="/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/registerSW.js"></script></head>
+  <body class="bg-[#eef2e8] text-slate-900 antialiased selection:bg-[#1c4c2b] selection:text-white overflow-x-hidden">
+    <div id="root"></div>
+  </body>
+</html>
+

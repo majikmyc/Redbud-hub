@@ -1,0 +1,681 @@
+{
+  "quotes": [
+    {
+      "id": "RB-2041",
+      "customerName": "Marcus & Elena Vance",
+      "phone": "(407) 555-0194",
+      "address": "1428 Wekiva Springs Rd, Apopka, FL 32712",
+      "neighborhood": "Rock Springs Ridge",
+      "gateCode": "#4821",
+      "grassType": "St. Augustine (Floratam)",
+      "lotTier": "large",
+      "lotSqFt": 12400,
+      "frequency": "Weekly (Wet Season)",
+      "addOns": {
+        "concreteEdging": true,
+        "palmBushTrimming": true,
+        "overgrownSurge": true,
+        "weedMulchDetail": false,
+        "greenWasteHaul": true
+      },
+      "manualBump": 10,
+      "basePrice": 95,
+      "recurringPerVisit": 165,
+      "firstVisitTotal": 270,
+      "estimatedMonthlyRevenue": 660,
+      "assignedCrew": "Crew A — Jesse (Owner)",
+      "preferredDay": "Thursday",
+      "scheduledDate": "2026-11-12",
+      "status": "Pending",
+      "fieldNotes": "Walked with Glossia V06 glasses. Back fence Bahia is 14 inches tall from rain. 4 Queen palms out front need boot & frond trim. Double 52\" gate on left side.",
+      "captureIds": [
+        "cap-101",
+        "cap-102"
+      ],
+      "createdAt": "2026-11-07T08:20:00-05:00"
+    },
+    {
+      "id": "RB-2040",
+      "customerName": "Patricia Holbrook",
+      "phone": "(407) 555-0148",
+      "address": "619 Sweetwater Club Blvd, Apopka, FL 32703",
+      "neighborhood": "Wekiva Run",
+      "gateCode": "Unlocked (Dog inside)",
+      "grassType": "St. Augustine (Floratam)",
+      "lotTier": "standard",
+      "lotSqFt": 7800,
+      "frequency": "Weekly (Wet Season)",
+      "addOns": {
+        "concreteEdging": true,
+        "palmBushTrimming": false,
+        "overgrownSurge": false,
+        "weedMulchDetail": true,
+        "greenWasteHaul": false
+      },
+      "manualBump": 0,
+      "basePrice": 65,
+      "recurringPerVisit": 110,
+      "firstVisitTotal": 110,
+      "estimatedMonthlyRevenue": 440,
+      "assignedCrew": "Crew A — Jesse (Owner)",
+      "preferredDay": "Tuesday",
+      "scheduledDate": "2026-11-10",
+      "status": "Scheduled",
+      "fieldNotes": "Keep mower deck at 4.0 inches for Floratam shade tolerance. Blow off screened lanai patio after edging.",
+      "captureIds": [
+        "cap-103"
+      ],
+      "createdAt": "2026-11-06T14:45:00-05:00"
+    },
+    {
+      "id": "RB-2039",
+      "customerName": "Devon & Carla Sterling",
+      "phone": "(321) 555-0182",
+      "address": "2810 Plymouth Sorrento Rd, Apopka, FL 32712",
+      "neighborhood": "Kelly Park Hills",
+      "gateCode": "#1990",
+      "grassType": "Bahia Turf",
+      "lotTier": "estate",
+      "lotSqFt": 22500,
+      "frequency": "Bi-Weekly (Dry Season)",
+      "addOns": {
+        "concreteEdging": true,
+        "palmBushTrimming": true,
+        "overgrownSurge": false,
+        "weedMulchDetail": true,
+        "greenWasteHaul": false
+      },
+      "manualBump": 15,
+      "basePrice": 155,
+      "recurringPerVisit": 260,
+      "firstVisitTotal": 260,
+      "estimatedMonthlyRevenue": 520,
+      "assignedCrew": "Crew A — Jesse (Owner)",
+      "preferredDay": "Friday",
+      "scheduledDate": "2026-11-13",
+      "status": "Approved",
+      "fieldNotes": "Half-acre corner lot near Kelly Park. Heavy sand along driveway curb—run steel edger blade at 90 degrees.",
+      "captureIds": [
+        "cap-101"
+      ],
+      "createdAt": "2026-11-05T11:15:00-05:00"
+    },
+    {
+      "id": "RB-2038",
+      "customerName": "Oakmont Dental Group (Dr. Nguyen)",
+      "phone": "(407) 555-0119",
+      "address": "405 E Main St, Apopka, FL 32703",
+      "neighborhood": "Downtown Apopka Commercial",
+      "gateCode": "Open Lot",
+      "grassType": "Zoysia",
+      "lotTier": "standard",
+      "lotSqFt": 8400,
+      "frequency": "Weekly (Wet Season)",
+      "addOns": {
+        "concreteEdging": true,
+        "palmBushTrimming": true,
+        "overgrownSurge": false,
+        "weedMulchDetail": true,
+        "greenWasteHaul": true
+      },
+      "manualBump": 0,
+      "basePrice": 65,
+      "recurringPerVisit": 195,
+      "firstVisitTotal": 195,
+      "estimatedMonthlyRevenue": 780,
+      "assignedCrew": "Crew A — Jesse (Owner)",
+      "preferredDay": "Wednesday",
+      "scheduledDate": "2026-11-04",
+      "status": "Completed",
+      "fieldNotes": "Commercial frontage. Must finish before 7:45 AM patient arrivals. Jen sends monthly invoice on the 1st.",
+      "captureIds": [
+        "cap-103"
+      ],
+      "createdAt": "2026-11-01T07:50:00-05:00"
+    }
+  ],
+  "captures": [
+    {
+      "id": "cap-101",
+      "url": "/src/assets/images/florida_st_augustine_lawn_1794064526404.jpg",
+      "type": "photo",
+      "tag": "Front Yard",
+      "caption": "Glossia V06 POV — St. Augustine front turf & 85ft concrete sidewalk needing crisp blade edge.",
+      "timestamp": "Today · 08:14 AM",
+      "gpsLabel": "Apopka, FL 32712 · Rock Springs Ridge"
+    },
+    {
+      "id": "cap-102",
+      "url": "/src/assets/images/overgrown_bahia_backyard_1794064526545.jpg",
+      "type": "photo",
+      "tag": "Overgrown Surge",
+      "caption": "Backyard fence line — knee-high Bahia turf + hibiscus & sabal palm fronds over fence.",
+      "timestamp": "Today · 08:17 AM",
+      "gpsLabel": "Apopka, FL 32712 · Rock Springs Ridge"
+    },
+    {
+      "id": "cap-103",
+      "url": "/src/assets/images/trimmed_palm_curb_appeal_1794064527116.jpg",
+      "type": "photo",
+      "tag": "Palm & Shrubs",
+      "caption": "Completed showcase cut — 90-degree curb edge, striped St. Augustine, queen palm ring detail.",
+      "timestamp": "Yesterday · 02:40 PM",
+      "gpsLabel": "Apopka, FL 32703 · Wekiva Run"
+    }
+  ],
+  "clients": [
+    {
+      "id": "cli-001",
+      "name": "Marcus & Elena Vance",
+      "phone": "(407) 555-0194",
+      "email": "marcus.vance@gmail.com",
+      "address": "1428 Wekiva Springs Rd, Apopka, FL 32712",
+      "neighborhood": "Rock Springs Ridge",
+      "gateCode": "#4821",
+      "grassType": "St. Augustine (Floratam)",
+      "lotSqFt": 12400,
+      "lotTier": "large",
+      "preferredDay": "Thursday",
+      "frequency": "Weekly (Wet Season)",
+      "status": "Active Recurring",
+      "lifetimeValue": 2480,
+      "memberSince": "March 2025",
+      "notes": "Marcus is a retired US Navy veteran (10% Military Honor discount). Prefers Thursday morning mowing before noon heat. High-maintenance Floratam lawn.",
+      "appliedDiscountIds": [
+        "disc-mil"
+      ],
+      "serviceHistory": [
+        {
+          "id": "rec-001",
+          "quoteId": "RB-2041",
+          "date": "2026-11-05",
+          "serviceSummary": "Weekly Mow, 90° Edge, Roundup Spray, Hedge & Tree Trim (Ladder)",
+          "amount": 171,
+          "status": "Scheduled"
+        },
+        {
+          "id": "rec-002",
+          "date": "2026-10-29",
+          "serviceSummary": "Weekly Mow, Edge & Lanai Blow",
+          "amount": 110,
+          "status": "Completed"
+        },
+        {
+          "id": "rec-003",
+          "date": "2026-10-15",
+          "serviceSummary": "Fall Property Cleanup, Palm Trim & Heavy Branch Haul",
+          "amount": 276,
+          "status": "Completed"
+        }
+      ]
+    },
+    {
+      "id": "cli-002",
+      "name": "Patricia Holbrook",
+      "phone": "(407) 555-0148",
+      "email": "patricia.holbrook@cfl.rr.com",
+      "address": "619 Sweetwater Club Blvd, Apopka, FL 32703",
+      "neighborhood": "Wekiva Run",
+      "gateCode": "Unlocked (Dog inside)",
+      "grassType": "St. Augustine (Floratam)",
+      "lotSqFt": 7800,
+      "lotTier": "standard",
+      "preferredDay": "Tuesday",
+      "frequency": "Weekly (Wet Season)",
+      "status": "Active Recurring",
+      "lifetimeValue": 1860,
+      "memberSince": "June 2025",
+      "notes": "Senior citizen discount (10% off). Keep back gate latched securely. Blow off screened lanai patio.",
+      "appliedDiscountIds": [
+        "disc-senior"
+      ],
+      "serviceHistory": [
+        {
+          "id": "rec-004",
+          "quoteId": "RB-2040",
+          "date": "2026-11-03",
+          "serviceSummary": "Weekly Mow, Concrete Edging, Bed Cleanup, Roundup Paver Spray",
+          "amount": 121,
+          "status": "Scheduled"
+        },
+        {
+          "id": "rec-005",
+          "date": "2026-10-27",
+          "serviceSummary": "Standard Mow & Blow",
+          "amount": 85,
+          "status": "Completed"
+        }
+      ]
+    },
+    {
+      "id": "cli-003",
+      "name": "Devon & Carla Sterling",
+      "phone": "(321) 555-0182",
+      "email": "sterling.devon@outlook.com",
+      "address": "2810 Plymouth Sorrento Rd, Apopka, FL 32712",
+      "neighborhood": "Kelly Park Hills",
+      "gateCode": "#1990",
+      "grassType": "Bahia Turf",
+      "lotSqFt": 22500,
+      "lotTier": "estate",
+      "preferredDay": "Friday",
+      "frequency": "Bi-Weekly (Dry Season)",
+      "status": "Active Recurring",
+      "lifetimeValue": 3640,
+      "memberSince": "January 2025",
+      "notes": "Half-acre corner estate. Heavy sand along driveway curb; requires sharp edger blades. Extension ladder trimming along fence.",
+      "appliedDiscountIds": [],
+      "serviceHistory": [
+        {
+          "id": "rec-006",
+          "quoteId": "RB-2039",
+          "date": "2026-10-31",
+          "serviceSummary": "Estate Cut, Hedge & Tree Trim (Ladder), Bed Weeding",
+          "amount": 260,
+          "status": "Approved"
+        }
+      ]
+    },
+    {
+      "id": "cli-004",
+      "name": "Oakmont Dental Group (Dr. Nguyen)",
+      "phone": "(407) 555-0119",
+      "email": "office@oakmontdentalfl.com",
+      "address": "405 E Main St, Apopka, FL 32703",
+      "neighborhood": "Downtown Apopka Commercial",
+      "gateCode": "Open Lot",
+      "grassType": "Zoysia",
+      "lotSqFt": 8400,
+      "lotTier": "standard",
+      "preferredDay": "Wednesday",
+      "frequency": "Weekly (Wet Season)",
+      "status": "Active Recurring",
+      "lifetimeValue": 4290,
+      "memberSince": "November 2024",
+      "notes": "Commercial frontage. Service strictly before 7:45 AM before patients arrive. Invoice monthly to office manager.",
+      "appliedDiscountIds": [],
+      "serviceHistory": [
+        {
+          "id": "rec-007",
+          "quoteId": "RB-2038",
+          "date": "2026-11-04",
+          "serviceSummary": "Commercial Zoysia Cut, 90° Edge, Bed Detailing, Branch Haul",
+          "amount": 195,
+          "status": "Completed"
+        }
+      ]
+    },
+    {
+      "id": "cli-005",
+      "name": "Mark Davis",
+      "phone": "(407) 555-0211",
+      "email": "mdavis.vet@gmail.com",
+      "address": "1845 Wekiwa Springs Rd, Apopka, FL 32712",
+      "neighborhood": "Apopka Central",
+      "gateCode": "#3301",
+      "grassType": "St. Augustine (Floratam)",
+      "lotSqFt": 8500,
+      "lotTier": "standard",
+      "preferredDay": "Thursday",
+      "frequency": "Weekly (Wet Season)",
+      "status": "Pending Lead",
+      "lifetimeValue": 850,
+      "memberSince": "October 2026",
+      "notes": "Air Force veteran (10% Military Discount). Requested Roundup weed spraying for brick pavers and hedge trimming with extension ladder.",
+      "appliedDiscountIds": [
+        "disc-mil"
+      ],
+      "serviceHistory": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-jen-1",
+      "title": "Follow up with Patricia Holbrook on $121 Overdue Invoice",
+      "description": "Invoice #INV-2026-088 for spot-spraying paver weeds and weekly Floratam mowing is past due. Send friendly Zelle payment reminder to patricia.holbrook@gmail.com.",
+      "assignedTo": "jen",
+      "category": "billing",
+      "priority": "high",
+      "dueDate": "2026-11-08",
+      "reminderTime": "10:00 AM",
+      "isCompleted": false,
+      "linkedCustomerId": "cli-101",
+      "linkedCustomerName": "Patricia Holbrook",
+      "linkedAmount": 121,
+      "notes": "Senior citizen discount (10%) applied. Dog is usually inside backyard.",
+      "emailAction": {
+        "recipientEmail": "patricia.holbrook@gmail.com",
+        "recipientName": "Patricia Holbrook",
+        "subject": "RedBud Lawn Maintenance — Friendly Reminder for Invoice #INV-2026-088 ($121.00)",
+        "templateType": "invoice_reminder",
+        "body": "Hi Patricia,\n\nThis is Jennifer Rowley from RedBud Lawn Maintenance LLC here in Apopka.\n\nWe wanted to send a quick friendly reminder regarding invoice #INV-2026-088 for $121.00 for your recent lawn service (including your 10% Senior Honor discount).\n\nYou can easily settle this via Zelle using our business number: 689-245-4248 (RedBud Lawn Maintenance LLC) or by check at our next visit.\n\nThank you for showing your lawn you care!\n\nWarmly,\nJennifer Rowley\nRedBud Lawn Maintenance LLC\nApopka, FL · 689-245-4248"
+      },
+      "createdAt": "2026-11-07T09:00:00-05:00",
+      "createdByName": "System Invoicing Automation"
+    },
+    {
+      "id": "task-jen-2",
+      "title": "Google Sheets Master Workbook 2-Way Sync & Reconciliation",
+      "description": "Verify 4 new quote rows created by Jesse in the truck sync cleanly into the master Google Sheet without duplicate entries.",
+      "assignedTo": "jen",
+      "category": "billing",
+      "priority": "medium",
+      "dueDate": "2026-11-09",
+      "reminderTime": "02:00 PM",
+      "isCompleted": false,
+      "linkedCustomerId": "cli-102",
+      "linkedCustomerName": "Marcus Vance",
+      "notes": "Ensure military 10% discount column is itemized for tax records.",
+      "createdAt": "2026-11-07T09:30:00-05:00",
+      "createdByName": "Jennifer Rowley"
+    },
+    {
+      "id": "task-jen-3",
+      "title": "Print Physical Door Hangers for Rock Springs Ridge Leads",
+      "description": "Generate and print 15 official Vistaprint door hangers with cutout knob slits for Marcus Vance and neighboring properties.",
+      "assignedTo": "jen",
+      "category": "quotes",
+      "priority": "medium",
+      "dueDate": "2026-11-09",
+      "isCompleted": false,
+      "notes": "Jesse will distribute them on Thursday route.",
+      "createdAt": "2026-11-07T11:00:00-05:00",
+      "createdByName": "Jennifer Rowley"
+    },
+    {
+      "id": "task-jesse-1",
+      "title": "Walk & Quote 1428 Wekiva Springs Rd (Marcus & Elena Vance)",
+      "description": "Inspect 12,400 sq ft corner lot with Glossia V06 glasses. Scan keypad code on left post, inspect knee-high Bahia in back, and confirm 10% Navy veteran discount.",
+      "assignedTo": "jesse",
+      "category": "quotes",
+      "priority": "high",
+      "dueDate": "2026-11-08",
+      "reminderTime": "08:30 AM",
+      "isCompleted": false,
+      "linkedCustomerId": "cli-102",
+      "linkedCustomerName": "Marcus Vance",
+      "linkedQuoteId": "RB-2041",
+      "linkedAmount": 171,
+      "notes": "Gate Code: #4821. Two-pass cut required on first visit.",
+      "emailAction": {
+        "recipientEmail": "marcus.vance@gmail.com",
+        "recipientName": "Marcus & Elena Vance",
+        "subject": "RedBud Lawn Maintenance — Your Lawn Care Estimate ($171/visit with 10% Military Discount)",
+        "templateType": "quote_followup",
+        "body": "Hi Marcus & Elena,\n\nThis is Jesse Randolph from RedBud Lawn Maintenance LLC.\n\nI personally walked your property at 1428 Wekiva Springs Rd today. With your 12,400 sq ft turf, concrete edging, and hedge trimming, your regular rate is $171/visit including your 10% Military Honor discount.\n\nWe have you slotted for our Thursday Apopka route starting next week! Let us know if you would like me to lock this in.\n\nThank you for your service,\nJesse Randolph\nOwner / Operator, RedBud Lawn Maintenance LLC\n689-245-4248"
+      },
+      "createdAt": "2026-11-07T08:15:00-05:00",
+      "createdByName": "Jesse Randolph"
+    },
+    {
+      "id": "task-jesse-2",
+      "title": "Verify Gate Code for Sweetwater Club (#4291 or Unlocked)",
+      "description": "Homeowner mentioned dog is kept inside on mowing days; double-check side latch to ensure zero pet escape risk.",
+      "assignedTo": "jesse",
+      "category": "field_service",
+      "priority": "high",
+      "dueDate": "2026-11-08",
+      "isCompleted": false,
+      "linkedCustomerId": "cli-101",
+      "linkedCustomerName": "Patricia Holbrook",
+      "notes": "Keypad is on left post. Latch has safety clip.",
+      "createdAt": "2026-11-07T08:45:00-05:00",
+      "createdByName": "Jesse Randolph"
+    },
+    {
+      "id": "task-jesse-3",
+      "title": "Equipment Maintenance: Sharpen Rotary Blades for Wet Bahia Route",
+      "description": "High moisture surge causes ragged cuts if blades are dull. Swap blades on 52\" commercial deck for Thursday route.",
+      "assignedTo": "jesse",
+      "category": "supplies",
+      "priority": "medium",
+      "dueDate": "2026-11-10",
+      "isCompleted": false,
+      "notes": "Keep spare blade set in truck bed.",
+      "createdAt": "2026-11-07T12:00:00-05:00",
+      "createdByName": "Jesse Randolph"
+    },
+    {
+      "id": "task-both-1",
+      "title": "Review Thursday & Friday Route Optimization (Rock Springs / Hunt Club)",
+      "description": "Review the 2-Opt shortest driving sequence between Central Depot and the 8 confirmed stops to minimize fuel and driving time.",
+      "assignedTo": "both",
+      "category": "field_service",
+      "priority": "medium",
+      "dueDate": "2026-11-11",
+      "isCompleted": false,
+      "notes": "Jen confirms customer keys & Jesse locks navigation into Android Auto.",
+      "createdAt": "2026-11-07T14:00:00-05:00",
+      "createdByName": "Jennifer & Jesse"
+    },
+    {
+      "id": "task-it-1",
+      "title": "Verify Free-Tier Lane $0.00 Developer Credit Protection",
+      "description": "Audit server endpoints to ensure Gemini 3.8 Flash model calls remain guarded with minimal token consumption and zero credit charge.",
+      "assignedTo": "it",
+      "category": "it_systems",
+      "priority": "high",
+      "dueDate": "2026-11-08",
+      "reminderTime": "09:00 AM",
+      "isCompleted": false,
+      "notes": "Free Tier Lane active. Model: gemini-3.8-flash (thinkingLevel: LOW).",
+      "createdAt": "2026-11-07T08:00:00-05:00",
+      "createdByName": "Drew (IT Support)"
+    },
+    {
+      "id": "task-it-2",
+      "title": "Audit Google Sheets & Gmail OAuth Scopes Connectivity",
+      "description": "Confirm client OAuth tokens for Sheets and Gmail remain active for automated customer reminders and 2-way sync.",
+      "assignedTo": "it",
+      "category": "it_systems",
+      "priority": "medium",
+      "dueDate": "2026-11-09",
+      "reminderTime": "11:00 AM",
+      "isCompleted": false,
+      "notes": "Client ID: 16125802582. Drive and Gmail scopes authorized.",
+      "createdAt": "2026-11-07T08:30:00-05:00",
+      "createdByName": "Drew (IT Support)"
+    }
+  ],
+  "teamMessages": [
+    {
+      "id": "msg-1",
+      "senderId": "it-support",
+      "senderName": "Drew",
+      "senderRole": "IT Support & Systems Architect",
+      "senderAvatar": "💻",
+      "senderColor": "bg-indigo-900",
+      "text": "Hey Jesse & Jen! Drew here. I just audited the app setup: both your Galaxy S26 Ultra and the backup Pixel are provisioned with Google Sheets, and the Zero-Cost Free Tier Lane is locked in ($0.00). Let me know if you run into any connection hiccups in the field!",
+      "timestamp": "Today · 8:15 AM",
+      "categoryTag": "it_alert",
+      "readBy": [
+        "jesse-s26",
+        "jen-office"
+      ]
+    },
+    {
+      "id": "msg-2",
+      "senderId": "jesse-s26",
+      "senderName": "Jesse Randolph",
+      "senderRole": "Owner / Field Operations Lead",
+      "senderAvatar": "🚜",
+      "senderColor": "bg-[#1a472a]",
+      "text": "Thanks Drew! Rock Springs Ridge quote for Marcus Vance went through great on the glasses. Gate keypad is #4821. Heading to Sweetwater Club next.",
+      "timestamp": "Today · 9:20 AM",
+      "categoryTag": "field",
+      "linkedCustomerName": "Marcus Vance",
+      "linkedQuoteId": "RB-2041",
+      "readBy": [
+        "jen-office",
+        "it-support"
+      ]
+    },
+    {
+      "id": "msg-3",
+      "senderId": "jen-office",
+      "senderName": "Jennifer Rowley",
+      "senderRole": "Office Dispatch & Billing",
+      "senderAvatar": "📋",
+      "senderColor": "bg-[#b91c1c]",
+      "text": "Got the Vance quote, Jesse! I generated his physical door hanger estimate and included his 10% military discount. Also checking Patricia Holbrook's $121 overdue invoice next.",
+      "timestamp": "Today · 9:35 AM",
+      "categoryTag": "billing",
+      "linkedCustomerName": "Patricia Holbrook",
+      "readBy": [
+        "jesse-s26",
+        "it-support"
+      ]
+    },
+    {
+      "id": "msg-4",
+      "senderId": "it-support",
+      "senderName": "Drew",
+      "senderRole": "IT Support & Systems Architect",
+      "senderAvatar": "💻",
+      "senderColor": "bg-indigo-900",
+      "text": "Jen, I also set up a 1-tap Gmail payment reminder button inside your billing task queue for Patricia. You can preview the polite reminder and send it in 2 seconds.",
+      "timestamp": "Today · 10:02 AM",
+      "categoryTag": "it_alert",
+      "readBy": [
+        "jen-office"
+      ]
+    },
+    {
+      "id": "msg-5",
+      "senderId": "bud",
+      "senderName": "Bud the Leaf",
+      "senderRole": "Automated RedBud Dispatch AI",
+      "senderAvatar": "🌱",
+      "senderColor": "bg-[#b91c1c]",
+      "text": "Weather alert for Central Florida: Apopka conditions are clear with 0% rain probability this afternoon. Optimal deck mowing conditions on St. Augustine turf.",
+      "timestamp": "Today · 10:15 AM",
+      "categoryTag": "general",
+      "readBy": [
+        "jesse-s26",
+        "jen-office",
+        "it-support"
+      ]
+    }
+  ],
+  "invoicingPreferences": [
+    {
+      "customerId": "cli-101",
+      "preferredDelivery": "email",
+      "paymentTerms": "due_on_receipt",
+      "billingEmail": "patricia.holbrook@gmail.com"
+    },
+    {
+      "customerId": "cli-102",
+      "preferredDelivery": "sms",
+      "paymentTerms": "net_15",
+      "billingEmail": "marcus.vance@gmail.com"
+    },
+    {
+      "customerId": "cli-103",
+      "preferredDelivery": "door_hanger",
+      "paymentTerms": "due_on_receipt"
+    }
+  ],
+  "pricingConfig": {
+    "lotTiers": {
+      "small": 45,
+      "standard": 65,
+      "large": 95,
+      "estate": 155
+    },
+    "addOns": {
+      "concreteEdging": 15,
+      "palmBushTrimming": 45,
+      "weedMulchDetail": 30,
+      "overgrownSurge": 65,
+      "greenWasteHaul": 40
+    },
+    "discounts": [
+      {
+        "id": "disc-mil",
+        "name": "Military & First Responder",
+        "type": "percent",
+        "value": 10,
+        "description": "10% recurring discount for active service members, veterans, and first responders",
+        "active": true
+      },
+      {
+        "id": "disc-senior",
+        "name": "Senior Citizen Discount",
+        "type": "percent",
+        "value": 10,
+        "description": "10% discount on recurring mowing services for seniors 65+",
+        "active": true
+      },
+      {
+        "id": "disc-neighbor",
+        "name": "Route Density / Neighbor Cluster",
+        "type": "flat",
+        "value": 10,
+        "description": "$10 off per visit when 2 or more adjoining neighbors on the same street book weekly service",
+        "active": true
+      },
+      {
+        "id": "disc-prepay",
+        "name": "Seasonal Full-Season Prepay",
+        "type": "flat",
+        "value": 15,
+        "description": "$15 off monthly invoice when paying 3+ months upfront",
+        "active": false
+      }
+    ]
+  },
+  "cloudWebhookUrl": "",
+  "autoSyncEnabled": true,
+  "activeOperator": "Jesse Randolph (Field S26 Ultra)",
+  "activeOperatorId": "jesse-s26",
+  "appVersion": "2.5.0",
+  "buildCode": 25,
+  "updatedAt": "2026-11-21T02:48:24.585Z",
+  "deviceSyncRegistry": {
+    "jesse-s26": {
+      "operatorId": "jesse-s26",
+      "deviceName": "Samsung Galaxy S26 Ultra (Field Primary)",
+      "operatorName": "Jesse Randolph",
+      "appVersion": "2.5.0",
+      "buildCode": 25,
+      "lastSyncedAt": "06:52 PM",
+      "apkInstalled": true,
+      "status": "synced"
+    },
+    "jesse-pixel": {
+      "operatorId": "jesse-pixel",
+      "deviceName": "Google Pixel (Field Backup Phone)",
+      "operatorName": "Jesse Randolph (Backup)",
+      "appVersion": "2.5.0",
+      "buildCode": 25,
+      "lastSyncedAt": "02:48 AM",
+      "apkInstalled": true,
+      "status": "synced"
+    },
+    "jen-office": {
+      "operatorId": "jen-office",
+      "deviceName": "Jen Office Hub & Mobile",
+      "operatorName": "Jennifer Rowley",
+      "appVersion": "2.5.0",
+      "buildCode": 25,
+      "lastSyncedAt": "02:48 AM",
+      "apkInstalled": true,
+      "status": "synced"
+    },
+    "it-support": {
+      "operatorId": "it-support",
+      "deviceName": "Drew IT Console & Phone",
+      "operatorName": "Drew (IT Support)",
+      "appVersion": "2.5.0",
+      "buildCode": 25,
+      "lastSyncedAt": "02:48 AM",
+      "apkInstalled": true,
+      "status": "synced"
+    }
+  },
+  "syncedAt": "2026-11-22T18:52:29.266Z",
+  "nested": {
+    "ok": true
+  }
+}

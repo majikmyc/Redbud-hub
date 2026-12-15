@@ -1,0 +1,37 @@
+{
+  "proposals": [],
+  "auditLog": [
+    {
+      "id": "aud-1795373549210-g5rv",
+      "timestamp": "2026-11-22T18:52:29.210Z",
+      "actor": "jesse.redbudlawn@gmail.com",
+      "action": "UNAUTHORIZED_IT_HEALTH_ACCESS_BLOCKED",
+      "severity": "warn",
+      "details": "Access denied: IT Operations requires verified login as majikmyc@gmail.com (IT Support role)."
+    },
+    {
+      "id": "aud-1795373549206-msoy",
+      "timestamp": "2026-11-22T18:52:29.206Z",
+      "actor": "jesse.redbudlawn@gmail.com",
+      "action": "UNAUTHORIZED_IT_HEALTH_ACCESS_BLOCKED",
+      "severity": "warn",
+      "details": "Access denied: IT Operations requires verified login as majikmyc@gmail.com (IT Support role)."
+    },
+    {
+      "id": "audit-init",
+      "timestamp": "2026-11-22T18:52:29.206Z",
+      "actor": "system",
+      "action": "IT_OPS_MONITOR_INITIALIZED",
+      "severity": "info",
+      "details": "IT Operations & Security monitor bound to majikmyc@gmail.com (approval-only execution enforced)."
+    }
+  ],
+  "alertPreferences": {
+    "recipientEmail": "majikmyc@gmail.com",
+    "alertOnCriticalErrors": true,
+    "alertOnSyncDrift": true,
+    "alertOnUnauthorizedAccess": true,
+    "alertOnChangeApprovals": true,
+    "digestFrequency": "immediate"
+  }
+}

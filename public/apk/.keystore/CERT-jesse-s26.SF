@@ -1,0 +1,22 @@
+Signature-Version: 1.0
+Created-By: 1.0 (RedBud Android Packaging Engine)
+SHA-256-Digest-Manifest: Mg7AbMAfZxCaD1DOGNcE/5dzFSDthtrITnZsZCaerqw=
+
+Name: AndroidManifest.xml
+SHA-256-Digest: 5vKgzNFEfXfGjzM2t6D7Yu8zbHJgs5ROyPJUoz0GcQ0=
+
+Name: resources.arsc
+SHA-256-Digest: A2WYPkrDawvqF27bM5k5xbI0M+6VeEeKJNvIGtB7R+0=
+
+Name: classes.dex
+SHA-256-Digest: tq4bA+kwspZluWKI3Hqf5oAejHNcoUDNHLzd2by6408=
+
+Name: res/mipmap-xxxhdpi-v4/ic_launcher.png
+SHA-256-Digest: nYxALjIWT3Gy7E0kpR+QNnLDaVslSr7ssRI25AGqsQA=
+
+Name: assets/capacitor.config.json
+SHA-256-Digest: SWCo4SXuA3VQpi8KaKLZlNiRGkevPLtsAPjs8W9P0uY=
+
+Name: assets/public/index.html
+SHA-256-Digest: OtCSwNrzmNpLRCLI3DwrXiNTZnvbD/W1FKKtNOrS5oc=
+

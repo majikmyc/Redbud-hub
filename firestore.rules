@@ -1,0 +1,240 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Hardened Global Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Validation Blueprint: UserProfile (/users/{userId})
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'operatorRole', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'operatorRole', 'createdAt', 'updatedAt'])
+        && data.uid is string
+        && data.uid.size() >= 1
+        && data.uid.size() <= 128
+        && data.uid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.uid == request.auth.uid
+        && data.uid == userId
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 160
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 120
+        && data.operatorRole is string
+        && data.operatorRole.size() >= 2
+        && data.operatorRole.size() <= 40
+        && (data.operatorRole == 'field_lead' || data.operatorRole == 'office_billing' || data.operatorRole == 'it_support')
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: FieldQuote (/users/{userId}/quotes/{quoteId})
+    function isValidFieldQuote(data, userId, quoteId) {
+      return data.keys().hasAll([
+          'id',
+          'ownerId',
+          'customerName',
+          'address',
+          'phone',
+          'neighborhood',
+          'gateCode',
+          'grassType',
+          'lotSqFt',
+          'recurringPerVisit',
+          'firstVisitTotal',
+          'estimatedMonthlyRevenue',
+          'preferredDay',
+          'scheduledDate',
+          'status',
+          'fieldNotes',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'ownerId',
+          'customerName',
+          'address',
+          'phone',
+          'neighborhood',
+          'gateCode',
+          'grassType',
+          'lotSqFt',
+          'recurringPerVisit',
+          'firstVisitTotal',
+          'estimatedMonthlyRevenue',
+          'preferredDay',
+          'scheduledDate',
+          'status',
+          'fieldNotes',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.id is string
+        && data.id.size() >= 1
+        && data.id.size() <= 128
+        && data.id.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.id == quoteId
+        && data.ownerId is string
+        && data.ownerId.size() >= 1
+        && data.ownerId.size() <= 128
+        && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && data.customerName is string
+        && data.customerName.size() >= 1
+        && data.customerName.size() <= 120
+        && data.address is string
+        && data.address.size() >= 1
+        && data.address.size() <= 200
+        && data.phone is string
+        && data.phone.size() >= 1
+        && data.phone.size() <= 40
+        && data.neighborhood is string
+        && data.neighborhood.size() >= 1
+        && data.neighborhood.size() <= 100
+        && data.gateCode is string
+        && data.gateCode.size() >= 1
+        && data.gateCode.size() <= 40
+        && data.grassType is string
+        && data.grassType.size() >= 1
+        && data.grassType.size() <= 80
+        && data.lotSqFt is number
+        && data.lotSqFt >= 100
+        && data.lotSqFt <= 500000
+        && data.recurringPerVisit is number
+        && data.recurringPerVisit >= 0
+        && data.recurringPerVisit <= 50000
+        && data.firstVisitTotal is number
+        && data.firstVisitTotal >= 0
+        && data.firstVisitTotal <= 100000
+        && data.estimatedMonthlyRevenue is number
+        && data.estimatedMonthlyRevenue >= 0
+        && data.estimatedMonthlyRevenue <= 200000
+        && data.preferredDay is string
+        && data.preferredDay.size() >= 1
+        && data.preferredDay.size() <= 40
+        && data.scheduledDate is string
+        && data.scheduledDate.size() >= 1
+        && data.scheduledDate.size() <= 32
+        && data.status is string
+        && data.status.size() >= 1
+        && data.status.size() <= 32
+        && (data.status == 'Pending' || data.status == 'Approved' || data.status == 'Scheduled' || data.status == 'Completed')
+        && data.fieldNotes is string
+        && data.fieldNotes.size() <= 1000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Collection 1: Isolated User Profiles (/users/{userId})
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().operatorRole == existing().operatorRole
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt']);
+
+      allow delete: if false;
+
+      // Subcollection 2: User-Owned Lawn Quotes (/users/{userId}/quotes/{quoteId})
+      match /quotes/{quoteId} {
+        allow get: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(quoteId)
+          && existing().ownerId == request.auth.uid
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid;
+
+        allow list: if isOwner(userId)
+          && existing().ownerId == request.auth.uid;
+
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(quoteId)
+          && isValidFieldQuote(incoming(), userId, quoteId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid;
+
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(quoteId)
+          && isValidFieldQuote(incoming(), userId, quoteId)
+          && existing().status != 'Completed'
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid
+          && (
+            // Action 1: Update quote status
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+            ||
+            // Action 2: Full quote details edit from Quote Builder
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'customerName',
+              'address',
+              'phone',
+              'neighborhood',
+              'gateCode',
+              'grassType',
+              'lotSqFt',
+              'recurringPerVisit',
+              'firstVisitTotal',
+              'estimatedMonthlyRevenue',
+              'preferredDay',
+              'scheduledDate',
+              'status',
+              'fieldNotes',
+              'updatedAt'
+            ])
+          );
+
+        allow delete: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(quoteId)
+          && existing().ownerId == request.auth.uid
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid;
+      }
+    }
+  }
+}

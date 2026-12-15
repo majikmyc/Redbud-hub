@@ -1,0 +1,191 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated RedBud Lawn Maintenance operator or customer account profile.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Account email address",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Full name of the operator or customer",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "operatorRole": {
+          "type": "string",
+          "description": "Display label for RedBud workspace context (non-privileged UI label)",
+          "enum": ["field_lead", "office_billing", "it_support"],
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of account creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update"
+        }
+      },
+      "required": ["uid", "email", "displayName", "operatorRole", "createdAt", "updatedAt"]
+    },
+    "FieldQuote": {
+      "title": "FieldQuote",
+      "description": "Customer lawn maintenance quote created online or offline and synced to Firestore under the owner's user profile.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Quote identifier (e.g. RB-2042)",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user who owns this quote",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Homeowner or customer full name",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "address": {
+          "type": "string",
+          "description": "Property street address in Apopka / Central Florida",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "phone": {
+          "type": "string",
+          "description": "Customer contact phone number",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "neighborhood": {
+          "type": "string",
+          "description": "Subdivision or neighborhood name",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "gateCode": {
+          "type": "string",
+          "description": "Subdivision or backyard gate code",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "grassType": {
+          "type": "string",
+          "description": "Turf variety",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "lotSqFt": {
+          "type": "number",
+          "description": "Estimated turf square footage"
+        },
+        "recurringPerVisit": {
+          "type": "number",
+          "description": "Per-visit mowing and maintenance rate in USD"
+        },
+        "firstVisitTotal": {
+          "type": "number",
+          "description": "First visit total including any initial cleanup surge in USD"
+        },
+        "estimatedMonthlyRevenue": {
+          "type": "number",
+          "description": "Projected monthly recurring revenue in USD"
+        },
+        "preferredDay": {
+          "type": "string",
+          "description": "Preferred weekly mowing route day",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "scheduledDate": {
+          "type": "string",
+          "description": "ISO date string for scheduled route stop (YYYY-MM-DD)",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "status": {
+          "type": "string",
+          "description": "Current quote lifecycle status",
+          "enum": ["Pending", "Approved", "Scheduled", "Completed"],
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "fieldNotes": {
+          "type": "string",
+          "description": "Crew field notes and property instructions",
+          "minLength": 0,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when quote record was created in Firestore"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when quote record was last synced"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "customerName",
+        "address",
+        "phone",
+        "neighborhood",
+        "gateCode",
+        "grassType",
+        "lotSqFt",
+        "recurringPerVisit",
+        "firstVisitTotal",
+        "estimatedMonthlyRevenue",
+        "preferredDay",
+        "scheduledDate",
+        "status",
+        "fieldNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Isolated user profile documents containing operator/customer account details."
+    },
+    "/users/{userId}/quotes/{quoteId}": {
+      "schema": {
+        "$ref": "#/entities/FieldQuote"
+      },
+      "description": "User-owned lawn maintenance quotes synced from online or offline Quote Builder."
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "RedBud Lawn Hub",
+  "description": "Progressive Web App and Field Business Hub for RedBud Lawn Maintenance LLC in Apopka, FL — bridging Glossia V06 AI Smart Glasses and Galaxy S26 Ultra field quoting with office dispatch.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
