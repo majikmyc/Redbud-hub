@@ -690,14 +690,7 @@ function AppContent() {
         setActiveTab(tabParam);
       }
       if (installParam === '1' && (!redbudAuth.isAuthGateRequired() || redbudAuth.getCurrentUser())) {
-        const targetOp =
-          opParam && REGISTERED_OPERATORS.some((o) => o.id === opParam)
-            ? opParam
-            : activeOperatorId;
         setShowAndroidModal(true);
-        window.setTimeout(() => {
-          appUpdateService.triggerSingleClickApkDownload(targetOp);
-        }, 400);
       }
     } catch {
       // ignore URL parse errors
@@ -1584,13 +1577,15 @@ function AppContent() {
             <div className="flex items-center gap-2 shrink-0">
               {appUpdateState.status === 'update_available' && (
                 <>
-                  <button
-                    type="button"
-                    onClick={() => appUpdateService.triggerSingleClickApkDownload(activeOperatorId)}
-                    className="h-[30px] px-3 rounded-lg bg-[#1c4c2b] hover:bg-[#14381f] text-white font-bold text-xs inline-flex items-center whitespace-nowrap cursor-pointer"
-                  >
-                    1-Click Update APK
-                  </button>
+                  {appUpdateState.hasCompiledApk && (
+                    <button
+                      type="button"
+                      onClick={() => appUpdateService.triggerSingleClickApkDownload(activeOperatorId)}
+                      className="h-[30px] px-3 rounded-lg bg-[#1c4c2b] hover:bg-[#14381f] text-white font-bold text-xs inline-flex items-center whitespace-nowrap cursor-pointer"
+                    >
+                      Download Updated APK
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => appUpdateService.applyPendingUpdate()}

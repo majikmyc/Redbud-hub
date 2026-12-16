@@ -19,6 +19,7 @@ import {
   REGISTERED_OPERATORS,
 } from '../data/initialData';
 import { DeviceBindingRecord, OperatorId, OperatorRole } from '../types';
+import firebaseConfig from '../../firebase-applet-config.json';
 import {
   clearInMemoryWorkspaceToken,
   setInMemoryWorkspaceToken,
@@ -55,8 +56,7 @@ const DEVICE_BINDING_KEY = 'REDBUD_DEVICE_BINDING_V1';
 
 export const DREW_IT_ALERT_EMAIL = 'majikmyc@gmail.com';
 
-export const FIREBASE_CONSOLE_AUTH_PROVIDERS_URL =
-  'https://console.firebase.google.com/project/gen-lang-client-0258017518/authentication/providers';
+export const FIREBASE_CONSOLE_AUTH_PROVIDERS_URL = `https://console.firebase.google.com/project/${firebaseConfig.projectId}/authentication/providers`;
 
 /**
  * Only Drew's verified IT account (`majikmyc@gmail.com`) holds IT privileges.
@@ -667,7 +667,29 @@ class RedbudAuthManager {
     preferredOperatorId?: OperatorId
   ): Promise<AuthenticatedRedbudUser> {
     const provider = createScopedGoogleProvider(loginHintEmail);
-    const cred = await signInWithPopup(auth, provider);
+    let cred;
+    try {
+      cred = await signInWithPopup(auth, provider);
+    } catch (err: any) {
+      const code = String(err?.code || '');
+      const msg = String(err?.message || '');
+      const isWebView =
+        typeof window !== 'undefined' &&
+        Boolean(
+          (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor
+            ?.isNativePlatform?.()
+        );
+      if (
+        isWebView ||
+        code === 'auth/operation-not-supported-in-this-environment' ||
+        /disallowed_useragent|webview/i.test(msg)
+      ) {
+        throw new Error(
+          'Google blocks web OAuth popups inside Android WebViews. Open the live URL in Chrome ("Add to Home screen") for full Google Workspace sign-in, or complete the native Google Auth setup in ANDROID_APK_BUILD_GUIDE.md before compiling your APK.'
+        );
+      }
+      throw err;
+    }
     const email = (cred.user.email || 'operator@redbudlawn.com').trim().toLowerCase();
     const displayName =
       cred.user.displayName || email.split('@')[0] || 'RedBud Operator';

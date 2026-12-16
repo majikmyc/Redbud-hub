@@ -14,7 +14,6 @@ import {
   ThinkingLevel,
   Type,
 } from '@google/genai';
-import { ensureCompiledAndroidApk } from './src/services/apkBuilderServer';
 
 dotenv.config();
 
@@ -333,58 +332,31 @@ const ACTIVE_RELEASE_NOTES = [
   'Install to Device in Settings with automatic startup updates',
 ];
 
-const SHARED_PRODUCTION_URL = 'https://ais-pre-dswrirxsp62esoxm4ropeb-312125042498.us-west1.run.app';
+const SHARED_PRODUCTION_URL = 'https://ais-pre-zpq43twnhwfohpcfksfnaf-312125042498.us-west1.run.app';
+const MIN_REAL_APK_BYTES = 500_000;
 
-function resolveActiveApkInfo(operatorId = 'jesse-s26') {
-  const safeOperator = String(operatorId || 'jesse-s26').replace(/[^a-zA-Z0-9_-]/g, '');
-  const activeApkPath = path.resolve(__dirname, 'public/redbud-lawn-hub-active.apk');
-  const operatorApkPath = path.resolve(
-    __dirname,
-    `public/apk/RedBud-Lawn-Hub-v${CURRENT_APP_VERSION}-${safeOperator}.apk`
-  );
-
-  let foundApkPath: string | null = null;
-  let apkSizeBytes = 0;
-  let apkSha256 = '';
-
+function resolveActiveApkInfo() {
   const candidateApkPaths = [
     path.resolve(__dirname, 'android/app/build/outputs/apk/release/app-release.apk'),
     path.resolve(__dirname, 'android/app/build/outputs/apk/debug/app-debug.apk'),
-    operatorApkPath,
-    activeApkPath,
+    path.resolve(__dirname, 'public/apk/redbud-release.apk'),
   ];
 
-  foundApkPath = candidateApkPaths.find((p) => fs.existsSync(p)) || null;
+  let foundApkPath: string | null = null;
+  let apkSizeBytes = 0;
 
-  // If no compiled binary APK exists on disk yet for this operator, build and sign it immediately
-  if (!foundApkPath || !fs.existsSync(operatorApkPath)) {
-    try {
-      const built = ensureCompiledAndroidApk({
-        packageId: 'com.redbudlawn.hub',
-        appName: 'RedBud Lawn Hub',
-        versionName: CURRENT_APP_VERSION,
-        versionCode: CURRENT_BUILD_CODE,
-        operatorId: safeOperator,
-        sharedAppUrl: SHARED_PRODUCTION_URL,
-        publicDir: path.resolve(__dirname, 'public'),
-        outputPath: operatorApkPath,
-      });
-      foundApkPath = built.apkPath;
-      apkSizeBytes = built.sizeBytes;
-      apkSha256 = built.sha256;
-      // Also keep public/redbud-lawn-hub-active.apk populated
-      if (!fs.existsSync(activeApkPath)) {
-        fs.copyFileSync(operatorApkPath, activeApkPath);
+  for (const candidate of candidateApkPaths) {
+    if (fs.existsSync(candidate)) {
+      try {
+        const stats = fs.statSync(candidate);
+        if (stats.size >= MIN_REAL_APK_BYTES) {
+          foundApkPath = candidate;
+          apkSizeBytes = stats.size;
+          break;
+        }
+      } catch {
+        // ignore stat errors
       }
-    } catch (err) {
-      console.error('APK packaging warning:', err);
-    }
-  } else if (foundApkPath) {
-    try {
-      const stats = fs.statSync(foundApkPath);
-      apkSizeBytes = stats.size;
-    } catch {
-      // ignore
     }
   }
 
@@ -403,7 +375,7 @@ function resolveActiveApkInfo(operatorId = 'jesse-s26') {
     foundApkPath,
     hasCompiledApk: Boolean(foundApkPath),
     apkSizeBytes,
-    apkSha256,
+    apkSha256: '',
     activeApkFilename: `RedBud-Lawn-Hub-v${CURRENT_APP_VERSION}.apk`,
     releaseId: `${CURRENT_APP_VERSION}-${CURRENT_BUILD_CODE}-${fingerprint}`,
   };
@@ -1187,37 +1159,8 @@ async function startServer() {
   app.get('/api/apk/download', (req, res) => {
     const rawOperator = String(req.query.operator || 'jesse-s26').replace(/[^a-zA-Z0-9_-]/g, '');
     const operator = rawOperator || 'jesse-s26';
-    const apkInfo = resolveActiveApkInfo(operator);
+    const apkInfo = resolveActiveApkInfo();
     const downloadFilename = `RedBud-Lawn-Hub-v${CURRENT_APP_VERSION}-${operator}.apk`;
-
-    // Update the deviceSyncRegistry so the server records that this phone pulled the latest APK build
-    try {
-      const existing = readServerSyncState() || {};
-      const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      const registry: Record<string, any> = {
-        ...getDefaultDeviceRegistry(nowTime),
-        ...((existing.deviceSyncRegistry as Record<string, any>) || {}),
-      };
-      if (registry[operator]) {
-        registry[operator] = {
-          ...registry[operator],
-          appVersion: CURRENT_APP_VERSION,
-          buildCode: CURRENT_BUILD_CODE,
-          lastSyncedAt: nowTime,
-          apkInstalled: true,
-          status: 'synced',
-        };
-        writeServerSyncState({
-          ...existing,
-          appVersion: CURRENT_APP_VERSION,
-          buildCode: CURRENT_BUILD_CODE,
-          deviceSyncRegistry: registry,
-          syncedAt: new Date().toISOString(),
-        });
-      }
-    } catch {
-      // non-fatal
-    }
 
     if (apkInfo.foundApkPath && fs.existsSync(apkInfo.foundApkPath)) {
       const apkBuffer = fs.readFileSync(apkInfo.foundApkPath);
@@ -1230,7 +1173,12 @@ async function startServer() {
       return;
     }
 
-    res.status(500).json({ error: 'Unable to package Android APK binary.' });
+    res.status(404).json({
+      error: 'No Gradle-compiled Android APK is uploaded yet.',
+      recommendation:
+        'Install the live app via Chrome ("Add to Home screen") for immediate Google Workspace & Bluetooth glasses support, or compile a real APK in Android Studio following ANDROID_APK_BUILD_GUIDE.md and place it at public/apk/redbud-release.apk.',
+      liveAppUrl: SHARED_PRODUCTION_URL,
+    });
   });
 
   // 2. CORS-Safe Server Proxy for Google Apps Script Web App URLs (Handles 302 Redirects & Cross-Origin Headers cleanly)

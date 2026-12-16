@@ -60,6 +60,7 @@ export const AndroidAppHubModal: React.FC<AndroidAppHubModalProps> = ({
   const [isBroadcasting, setIsBroadcasting] = useState<boolean>(false);
   const [broadcastBanner, setBroadcastBanner] = useState<string | null>(null);
   const [capacitorSynced, setCapacitorSynced] = useState<boolean>(true);
+  const [hasCompiledApk, setHasCompiledApk] = useState<boolean>(false);
   const [deviceRegistry, setDeviceRegistry] = useState<Record<string, DeviceSyncRecord>>({});
   const { speak } = useVoiceGuidance();
 
@@ -67,8 +68,9 @@ export const AndroidAppHubModal: React.FC<AndroidAppHubModalProps> = ({
     setTargetPhoneOperator(activeOperatorId);
   }, [activeOperatorId]);
 
-  const roleSpecificUrl = `${SHARED_APP_URL}/?operator=${targetPhoneOperator}&install=1&v=${APP_VERSION}`;
+  const roleSpecificUrl = `${SHARED_APP_URL}/?operator=${targetPhoneOperator}&v=${APP_VERSION}`;
   const apkDirectDownloadUrl = `${SHARED_APP_URL}/api/apk/download?operator=${targetPhoneOperator}&v=${APP_VERSION}`;
+  const activeQrTargetUrl = hasCompiledApk ? apkDirectDownloadUrl : roleSpecificUrl;
   const selectedOperatorObj =
     REGISTERED_OPERATORS.find((o) => o.id === targetPhoneOperator) || REGISTERED_OPERATORS[0];
 
@@ -83,6 +85,9 @@ export const AndroidAppHubModal: React.FC<AndroidAppHubModalProps> = ({
         if (typeof data.capacitorSynced === 'boolean') {
           setCapacitorSynced(data.capacitorSynced);
         }
+        if (typeof data.hasCompiledApk === 'boolean') {
+          setHasCompiledApk(data.hasCompiledApk);
+        }
       }
     } catch {
       // fallback silently
@@ -95,9 +100,9 @@ export const AndroidAppHubModal: React.FC<AndroidAppHubModalProps> = ({
     }
   }, [isOpen, fetchApkAndFleetStatus]);
 
-  // Generate QR code for selected operator phone pointing directly to the binary .apk download
+  // Generate QR code pointing to compiled APK if uploaded, otherwise directly to the Chrome-installable live URL
   useEffect(() => {
-    QRCode.toDataURL(apkDirectDownloadUrl, {
+    QRCode.toDataURL(activeQrTargetUrl, {
       width: 220,
       margin: 1,
       color: {
@@ -107,29 +112,42 @@ export const AndroidAppHubModal: React.FC<AndroidAppHubModalProps> = ({
     })
       .then((url) => setQrCodeDataUrl(url))
       .catch((err) => console.error('Failed to generate QR code', err));
-  }, [apkDirectDownloadUrl]);
+  }, [activeQrTargetUrl]);
 
   const handleInstallClick = async () => {
-    const filename = appUpdateService.triggerSingleClickApkDownload(targetPhoneOperator);
+    if (hasCompiledApk) {
+      const filename = appUpdateService.triggerSingleClickApkDownload(targetPhoneOperator);
+      if (filename) {
+        setBroadcastBanner(
+          `Downloading ${filename} to your Android device — tap "Open" -> "Install" when finished.`
+        );
+        speak(
+          `Downloading the RedBud Lawn Hub version ${APP_VERSION} Android A P K for ${selectedOperatorObj.shortName} right now.`
+        );
+        return;
+      }
+    }
+
+    if (isInstallable) {
+      const accepted = await triggerPwaInstall();
+      if (accepted) {
+        setBroadcastBanner(
+          `Installing RedBud Lawn Hub v${APP_VERSION} to your home screen via Chrome (full Google Workspace & Bluetooth glasses support).`
+        );
+        speak(
+          `RedBud Lawn Hub version ${APP_VERSION} is now installing to your Android home screen for ${selectedOperatorObj.shortName}.`
+        );
+        return;
+      }
+    }
+
     setBroadcastBanner(
-      `✓ Downloading ${filename} directly to your Android device — tap "Open" → "Install" (or "Update") when finished.`
-    );
-    speak(
-      `Downloading the RedBud Lawn Hub version ${APP_VERSION} Android A P K for ${selectedOperatorObj.shortName} right now.`
+      `Open ${roleSpecificUrl} in Chrome on ${selectedOperatorObj.shortName}'s phone and tap menu (⋮) -> "Install app" / "Add to Home screen", or compile a sideloadable APK locally using ANDROID_APK_BUILD_GUIDE.md.`
     );
   };
 
   const handleAddHomeScreenIcon = async () => {
-    if (isInstallable) {
-      const accepted = await triggerPwaInstall();
-      if (accepted) {
-        speak(
-          `RedBud Lawn Hub version ${APP_VERSION} is now installing to your Android home screen for ${selectedOperatorObj.shortName}.`
-        );
-      }
-    } else {
-      handleInstallClick();
-    }
+    await handleInstallClick();
   };
 
   const handleSyncAllPhonesAndUpdateVersion = async () => {
@@ -403,7 +421,7 @@ export const AndroidAppHubModal: React.FC<AndroidAppHubModalProps> = ({
               </div>
             </div>
 
-            {/* Primary Action Banner: Install Native WebAPK or Download APK */}
+            {/* Primary Action Banner: Install Chrome App or Download Compiled APK */}
             <div className="p-5 rounded-2xl bg-gradient-to-br from-[#1a472a] to-[#143921] text-white space-y-4 shadow-sm border border-emerald-600/40">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
@@ -412,19 +430,23 @@ export const AndroidAppHubModal: React.FC<AndroidAppHubModalProps> = ({
                       Target: {selectedOperatorObj.shortName} ({selectedOperatorObj.device})
                     </span>
                     <span className="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 text-[10px] font-mono font-bold">
-                      v{APP_VERSION} Native Ready
+                      {hasCompiledApk ? `v${APP_VERSION} Compiled APK Ready` : `v${APP_VERSION} Chrome PWA Ready`}
                     </span>
                     {isInstalled && (
                       <span className="px-2 py-0.5 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-bold">
-                        ✓ Installed on This Device
+                        Installed on This Device
                       </span>
                     )}
                   </div>
                   <h4 className="font-brand-serif text-xl font-bold">
-                    Install Native Android App ({selectedOperatorObj.shortName} View)
+                    {hasCompiledApk
+                      ? `Download Compiled Android APK (${selectedOperatorObj.shortName})`
+                      : `Install on Android via Chrome (${selectedOperatorObj.shortName})`}
                   </h4>
                   <p className="text-xs text-emerald-100 max-w-lg leading-relaxed">
-                    Installs the standalone Android app (<code className="font-mono">com.redbudlawn.hub</code>) with full-screen display, home screen icon, offline Apopka route storage, and live 2-way sync with all team phones.
+                    {hasCompiledApk
+                      ? `Downloads the Gradle-compiled Android package (com.redbudlawn.hub) with live backend sync and hardware permissions.`
+                      : `Installs full-screen on Android via Chrome so Google Workspace sign-in (Drive, Gmail, Sheets, Calendar), Firestore, camera, GPS, and Bluetooth glasses audio all work without WebView OAuth blocks.`}
                   </p>
                 </div>
 
@@ -434,22 +456,19 @@ export const AndroidAppHubModal: React.FC<AndroidAppHubModalProps> = ({
                     onClick={handleInstallClick}
                     className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold inline-flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer whitespace-nowrap"
                   >
-                    <Download className="w-4 h-4 text-slate-950" />
+                    {hasCompiledApk ? (
+                      <Download className="w-4 h-4 text-slate-950" />
+                    ) : (
+                      <PackageCheck className="w-4 h-4 text-slate-950" />
+                    )}
                     <span>
-                      📲 1-Click Download &amp; Update APK (v{APP_VERSION})
+                      {hasCompiledApk
+                        ? `Download Compiled APK (v${APP_VERSION})`
+                        : isInstallable && !isInstalled
+                        ? `Install Chrome App (v${APP_VERSION})`
+                        : `Show Chrome Install Steps`}
                     </span>
                   </button>
-
-                  {isInstallable && !isInstalled && (
-                    <button
-                      type="button"
-                      onClick={handleAddHomeScreenIcon}
-                      className="w-full sm:w-auto min-h-[38px] px-3.5 py-2 rounded-xl bg-emerald-800/90 hover:bg-emerald-700 text-emerald-100 border border-emerald-500/50 text-[11px] font-bold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap"
-                    >
-                      <PackageCheck className="w-3.5 h-3.5 text-emerald-300" />
-                      <span>Add Home Screen Icon ({selectedOperatorObj.shortName})</span>
-                    </button>
-                  )}
                 </div>
               </div>
 
@@ -464,12 +483,14 @@ export const AndroidAppHubModal: React.FC<AndroidAppHubModalProps> = ({
                   <span className="font-mono text-[11px] font-bold">v{APP_VERSION} (Code {BUILD_CODE})</span>
                 </div>
                 <div>
-                  <span className="text-emerald-300/80 text-[10px] block">Pre-Assigned Role</span>
-                  <span className="font-mono text-[11px] font-bold">{selectedOperatorObj.badgeText}</span>
+                  <span className="text-emerald-300/80 text-[10px] block">Google Auth &amp; Glasses</span>
+                  <span className="font-mono text-[11px] font-bold">Chrome PWA Ready</span>
                 </div>
                 <div>
-                  <span className="text-emerald-300/80 text-[10px] block">Auto-Update Sync</span>
-                  <span className="font-mono text-[11px] font-bold">Live Cloud + Offline</span>
+                  <span className="text-emerald-300/80 text-[10px] block">Gradle APK Status</span>
+                  <span className="font-mono text-[11px] font-bold">
+                    {hasCompiledApk ? 'Compiled Binary Active' : 'Build in Android Studio'}
+                  </span>
                 </div>
               </div>
             </div>
@@ -495,36 +516,39 @@ export const AndroidAppHubModal: React.FC<AndroidAppHubModalProps> = ({
                   </span>
                 </div>
 
-                {/* Direct APK Link & 3-Step Walkthrough */}
+                {/* Direct Link & Walkthrough */}
                 <div className="space-y-3 flex-1 text-xs">
                   <div>
                     <span className="text-[10px] font-bold text-[#b91c1c] uppercase tracking-wider block">
-                      Direct 1-Click Binary APK Download Link for {selectedOperatorObj.shortName} ({selectedOperatorObj.device})
+                      {hasCompiledApk
+                        ? `Direct Compiled APK Download for ${selectedOperatorObj.shortName}`
+                        : `Direct Android Chrome Install Link for ${selectedOperatorObj.shortName} (${selectedOperatorObj.device})`}
                     </span>
                     <a
-                      href={apkDirectDownloadUrl}
-                      download={`RedBud-Lawn-Hub-v${APP_VERSION}-${targetPhoneOperator}.apk`}
+                      href={activeQrTargetUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="text-xs font-mono font-bold text-[#1a472a] hover:underline break-all block mt-0.5"
                     >
-                      {apkDirectDownloadUrl}
+                      {activeQrTargetUrl}
                     </a>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
-                      onClick={() => copyToClipboard(apkDirectDownloadUrl, 'pixel_link')}
+                      onClick={() => copyToClipboard(activeQrTargetUrl, 'pixel_link')}
                       className="px-3.5 py-1.5 rounded-xl bg-[#ebf2e8] hover:bg-[#dce7da] text-[#1a472a] font-bold inline-flex items-center gap-1.5 border border-[#c4d4c0] cursor-pointer transition-colors"
                     >
                       {copiedCode === 'pixel_link' ? (
                         <>
                           <Check className="w-3.5 h-3.5 text-emerald-700" />
-                          <span>✓ Copied {selectedOperatorObj.shortName} APK Link</span>
+                          <span>Copied Link for {selectedOperatorObj.shortName}</span>
                         </>
                       ) : (
                         <>
                           <Copy className="w-3.5 h-3.5 text-[#1a472a]" />
-                          <span>Copy Direct APK Link for {selectedOperatorObj.shortName}</span>
+                          <span>Copy Phone Link</span>
                         </>
                       )}
                     </button>
@@ -539,25 +563,57 @@ export const AndroidAppHubModal: React.FC<AndroidAppHubModalProps> = ({
                     </button>
                   </div>
 
-                  {/* 3 Step Guide */}
+                  {/* Step Guide */}
                   <div className="pt-2 border-t border-[#c4d4c0] space-y-1.5 text-slate-700">
                     <span className="font-bold text-slate-900 block">
-                      How {selectedOperatorObj.shortName} Installs or Updates the APK in 1 Click:
+                      {hasCompiledApk
+                        ? `How ${selectedOperatorObj.shortName} Installs the Compiled APK:`
+                        : `How ${selectedOperatorObj.shortName} Installs on Android Right Now:`}
                     </span>
-                    <ol className="list-decimal list-inside space-y-1 text-slate-600 leading-relaxed text-[11px]">
-                      <li>
-                        Tap <strong>“1-Click Download &amp; Update APK”</strong> above (or scan the QR code with <strong>{selectedOperatorObj.shortName}’s phone camera</strong>).
-                      </li>
-                      <li>
-                        Your Android device immediately downloads <code className="font-mono">RedBud-Lawn-Hub-v{APP_VERSION}-{targetPhoneOperator}.apk</code>.
-                      </li>
-                      <li>
-                        Tap <strong>“Open” → “Install” (or “Update”)</strong> in your Android notification bar to finish installing.
-                      </li>
-                    </ol>
+                    {hasCompiledApk ? (
+                      <ol className="list-decimal list-inside space-y-1 text-slate-600 leading-relaxed text-[11px]">
+                        <li>Tap <strong>“Download Compiled APK”</strong> above or scan the QR code.</li>
+                        <li>Open the downloaded <code className="font-mono">.apk</code> from your Android notifications and tap <strong>Install</strong>.</li>
+                        <li>Grant Camera, Microphone, Location, and Bluetooth prompts when the app launches.</li>
+                      </ol>
+                    ) : (
+                      <ol className="list-decimal list-inside space-y-1 text-slate-600 leading-relaxed text-[11px]">
+                        <li>Scan the QR code (or open the link above) in <strong>Google Chrome</strong> on Android.</li>
+                        <li>Tap Chrome’s menu (<strong>⋮</strong>) and choose <strong>“Install app”</strong> or <strong>“Add to Home screen”</strong>.</li>
+                        <li>Pair your Glossia V06 glasses in Android Bluetooth Settings for hands-free audio, then sign in with Google Workspace.</li>
+                      </ol>
+                    )}
                   </div>
                 </div>
               </div>
+
+              {/* Android Studio Sideloadable APK Build Commands */}
+              {!hasCompiledApk && (
+                <div className="p-3.5 rounded-xl bg-[#f4f8f2] border border-[#c4d4c0] space-y-2 text-[11px] text-slate-700">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold text-[#1a472a] inline-flex items-center gap-1.5">
+                      <Terminal className="w-3.5 h-3.5" />
+                      <span>Building a Sideloadable APK Locally (Android Studio)</span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        copyToClipboard(
+                          'npm install && npm run build && npx cap sync android && cd android && ./gradlew assembleDebug',
+                          'gradle_cmd'
+                        )
+                      }
+                      className="px-2.5 py-1 rounded-lg bg-white hover:bg-[#ebf2e8] text-[#1a472a] font-bold border border-[#c4d4c0] inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      {copiedCode === 'gradle_cmd' ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                      <span>{copiedCode === 'gradle_cmd' ? 'Copied' : 'Copy Build Command'}</span>
+                    </button>
+                  </div>
+                  <p className="text-slate-600 leading-relaxed">
+                    The Capacitor <code className="font-mono">/android</code> project is pre-configured with your live HTTPS server URL and native WebView camera/mic/GPS/Bluetooth permission bridges in <code className="font-mono">MainActivity.java</code>. Follow <code className="font-mono">ANDROID_APK_BUILD_GUIDE.md</code> on your PC to add <code className="font-mono">google-services.json</code> + native Google Sign-In and compile <code className="font-mono">app-debug.apk</code> / <code className="font-mono">app-release.apk</code>.
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         )}
@@ -622,15 +678,25 @@ export const AndroidAppHubModal: React.FC<AndroidAppHubModalProps> = ({
                         <button
                           type="button"
                           onClick={() => {
-                            const filename = appUpdateService.triggerSingleClickApkDownload(op.id);
+                            if (hasCompiledApk) {
+                              const filename = appUpdateService.triggerSingleClickApkDownload(op.id);
+                              if (filename) {
+                                setBroadcastBanner(
+                                  `Downloading ${filename} for ${op.shortName} (${op.device}) — tap "Open" -> "Install" when complete.`
+                                );
+                                return;
+                              }
+                            }
+                            const opUrl = `${SHARED_APP_URL}/?operator=${op.id}&v=${APP_VERSION}`;
+                            copyToClipboard(opUrl, `fleet_${op.id}`);
                             setBroadcastBanner(
-                              `✓ Downloading ${filename} for ${op.shortName} (${op.device}) — tap "Open" → "Install" when complete.`
+                              `Copied Chrome install link for ${op.shortName} (${op.device}). Open in Chrome -> menu (⋮) -> "Install app".`
                             );
                           }}
                           className="px-2.5 py-1 rounded-lg bg-[#1a472a] hover:bg-[#143921] text-white font-bold text-[10px] inline-flex items-center gap-1 cursor-pointer"
                         >
-                          <Download className="w-3 h-3" />
-                          <span>1-Click Download APK</span>
+                          {hasCompiledApk ? <Download className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                          <span>{hasCompiledApk ? 'Download APK' : 'Copy Install Link'}</span>
                         </button>
                       </div>
                     </div>

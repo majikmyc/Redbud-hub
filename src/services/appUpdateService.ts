@@ -1,7 +1,7 @@
 export const APP_PACKAGE_ID = 'com.redbudlawn.hub';
 export const APP_VERSION = '2.5.0';
 export const APP_BUILD_CODE = 25;
-export const SHARED_APP_HOST = 'https://ais-pre-dswrirxsp62esoxm4ropeb-312125042498.us-west1.run.app';
+export const SHARED_APP_HOST = 'https://ais-pre-zpq43twnhwfohpcfksfnaf-312125042498.us-west1.run.app';
 
 const AUTO_UPDATE_PREF_KEY = 'REDBUD_AUTO_UPDATE_STARTUP_V1';
 const STORED_RELEASE_ID_KEY = 'REDBUD_INSTALLED_RELEASE_ID_V1';
@@ -91,14 +91,14 @@ class AppUpdateService {
     latestVersion: APP_VERSION,
     latestBuildCode: APP_BUILD_CODE,
     latestReleaseId: readLocalStorageString(STORED_RELEASE_ID_KEY),
-    hasCompiledApk: true,
+    hasCompiledApk: false,
     activeApkFilename: `RedBud-Lawn-Hub-v${APP_VERSION}.apk`,
     apkDownloadUrl: '/api/apk/download',
     releaseNotes: [
       'Yard Dimensions & Acreage Price Suggester in Quote Builder',
       'Unified Bud Assistant with strict draft verification & approval gate',
       'Smart Glasses GPS acreage measuring & plain-English overrides',
-      '1-Click Binary Android APK Download & Startup Auto-Update',
+      'Android Studio Capacitor project configured with WebView hardware permissions',
     ],
     lastCheckedAt: readLocalStorageString(LAST_CHECKED_AT_KEY),
     autoUpdateAtStartup: readAutoUpdatePreference(),
@@ -107,7 +107,15 @@ class AppUpdateService {
     message: null,
   };
 
-  public triggerSingleClickApkDownload(operatorId = 'jesse-s26'): string {
+  public triggerSingleClickApkDownload(operatorId = 'jesse-s26'): string | null {
+    if (!this.state.hasCompiledApk) {
+      this.emit({
+        message:
+          'No Gradle-compiled APK is uploaded yet. Install via Chrome ("Add to Home screen") or build in Android Studio using ANDROID_APK_BUILD_GUIDE.md.',
+      });
+      return null;
+    }
+
     const safeOp = encodeURIComponent(operatorId || 'jesse-s26');
     const filename = `RedBud-Lawn-Hub-v${this.state.latestVersion}-${operatorId || 'jesse-s26'}.apk`;
     const downloadHref = `${this.state.apkDownloadUrl}?operator=${safeOp}&v=${encodeURIComponent(

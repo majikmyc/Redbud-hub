@@ -147,7 +147,6 @@ export const AppSettingsModal: React.FC<AppSettingsModalProps> = ({
       return;
     }
 
-    // If browser supports 1-tap WebAPK install prompt and isn't installed yet, trigger it AND offer direct APK binary
     if (isInstallable && !isInstalled && !isNativeCapacitor) {
       const accepted = await install();
       if (accepted) {
@@ -157,11 +156,19 @@ export const AppSettingsModal: React.FC<AppSettingsModalProps> = ({
       }
     }
 
-    // Single-click direct download of the signed Android .apk package
-    const apkFile = appUpdateService.triggerSingleClickApkDownload(activeOperatorId);
-    showSaveNotice(`Downloading ${apkFile} directly to your Android device...`);
+    if (updateState.hasCompiledApk) {
+      const apkFile = appUpdateService.triggerSingleClickApkDownload(activeOperatorId);
+      if (apkFile) {
+        showSaveNotice(`Downloading ${apkFile} directly to your Android device...`);
+        setInstallGuidanceText(
+          `Downloading ${apkFile}. When finished, tap "Open" -> "Install" in your Android notification bar.`
+        );
+        return;
+      }
+    }
+
     setInstallGuidanceText(
-      `✓ Downloading ${apkFile} (signed binary Android package). When the download finishes on your phone, tap "Open" → "Install" (or "Update") in your Android notification bar.`
+      'In Chrome on your Android phone, tap the 3-dot menu (⋮) -> "Install app" / "Add to Home screen" for full Google Workspace, Firestore, camera, and Bluetooth glasses support. To compile a sideloadable APK locally, follow ANDROID_APK_BUILD_GUIDE.md in Android Studio.'
     );
   };
 
@@ -794,49 +801,38 @@ export const AppSettingsModal: React.FC<AppSettingsModalProps> = ({
 
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600">
                       <span className="font-semibold text-slate-900">
-                        Device Status: {isInstalled || isNativeCapacitor ? 'Installed on This Device' : 'Ready for 1-Click APK Install'}
+                        Device Status: {isInstalled || isNativeCapacitor ? 'Installed on This Device' : 'Ready for Chrome App Install'}
                       </span>
                       <span aria-hidden="true" className="text-slate-300">·</span>
                       <span>
-                        Active Binary APK:{' '}
+                        APK Status:{' '}
                         <strong className="font-mono text-slate-800">
-                          RedBud-Lawn-Hub-v{updateState.latestVersion}-{activeOperatorId}.apk
+                          {updateState.hasCompiledApk
+                            ? updateState.activeApkFilename
+                            : 'Build in Android Studio (ANDROID_APK_BUILD_GUIDE.md)'}
                         </strong>
-                      </span>
-                      <span aria-hidden="true" className="text-slate-300">·</span>
-                      <span className="text-emerald-800 font-semibold">
-                        ✓ Signed Android Package (.apk) Ready
                       </span>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2.5 pt-1">
                       <button
                         type="button"
-                        onClick={() => {
-                          const apkFile = appUpdateService.triggerSingleClickApkDownload(activeOperatorId);
-                          showSaveNotice(`Downloading ${apkFile} to your device...`);
-                          setInstallGuidanceText(
-                            `✓ Downloading ${apkFile}. Tap "Open" → "Install" (or "Update") on your Android notification bar when complete.`
-                          );
-                        }}
+                        onClick={handleInstallToDevice}
                         className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#1a472a] hover:bg-[#13361f] text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap shrink-0 shadow-xs"
                       >
-                        <Download className="w-4 h-4" />
+                        {updateState.hasCompiledApk ? (
+                          <Download className="w-4 h-4" />
+                        ) : (
+                          <PackageCheck className="w-4 h-4" />
+                        )}
                         <span>
-                          1-Click Install / Update APK (v{updateState.latestVersion})
+                          {updateState.hasCompiledApk
+                            ? `Download Compiled APK (v${updateState.latestVersion})`
+                            : isInstallable && !isInstalled
+                            ? `Install Chrome App (v${updateState.latestVersion})`
+                            : 'View Phone Install & APK Guide'}
                         </span>
                       </button>
-
-                      {isInstallable && !isInstalled && (
-                        <button
-                          type="button"
-                          onClick={handleInstallToDevice}
-                          className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#b91c1c] hover:bg-[#991b1b] text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap shrink-0 shadow-xs"
-                        >
-                          <PackageCheck className="w-4 h-4" />
-                          <span>Add App Icon to Home Screen</span>
-                        </button>
-                      )}
 
                       {onOpenAndroidHub && (
                         <button

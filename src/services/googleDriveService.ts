@@ -94,8 +94,23 @@ export const googleSignIn = async (
 
     setInMemoryWorkspaceToken(result.user.email, credential.accessToken);
     return { user: result.user, accessToken: credential.accessToken };
-  } catch (error) {
+  } catch (error: any) {
     console.error('Google Sign-in error:', error);
+    const isWebView =
+      typeof window !== 'undefined' &&
+      Boolean(
+        (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor
+          ?.isNativePlatform?.()
+      );
+    if (
+      isWebView ||
+      String(error?.code || '') === 'auth/operation-not-supported-in-this-environment' ||
+      /disallowed_useragent|webview/i.test(String(error?.message || ''))
+    ) {
+      throw new Error(
+        'Google blocks Workspace OAuth popups inside Android WebViews. Use Chrome PWA install ("Add to Home screen") or configure native Google Auth per ANDROID_APK_BUILD_GUIDE.md.'
+      );
+    }
     throw error;
   } finally {
     isSigningIn = false;

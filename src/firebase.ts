@@ -138,6 +138,8 @@ function clampString(val: string | undefined | null, maxLen: number, fallback = 
   return base.slice(0, maxLen);
 }
 
+const inFlightUserProfileSync = new Map<string, Promise<void>>();
+
 /**
  * Ensures the authenticated Firebase user has a valid `/users/{userId}` document
  * adhering strictly to `firebase-blueprint.json` and `firestore.rules`.
@@ -149,52 +151,65 @@ export async function ensureFirestoreUserProfile(
 ): Promise<void> {
   if (!user || !user.uid) return;
   const uid = sanitizeBlueprintId(user.uid, 'usr');
-  const userPath = `users/${uid}`;
-  const userRef = doc(db, 'users', uid);
 
-  const safeRole: OperatorRole =
-    roleOverride === 'office_billing' || roleOverride === 'it_support'
-      ? roleOverride
-      : 'field_lead';
-
-  const safeDisplayName = clampString(
-    displayNameOverride || user.displayName || user.email?.split('@')[0],
-    120,
-    'RedBud Operator'
-  );
-  const safeEmail = clampString(user.email, 160, 'operator@redbudlawn.com');
-
-  let snapExists = false;
-  try {
-    const snap = await getDoc(userRef);
-    snapExists = snap.exists();
-  } catch (error) {
-    handleFirestoreError(error, OperationType.GET, userPath);
+  const existingPromise = inFlightUserProfileSync.get(uid);
+  if (existingPromise) {
+    return existingPromise;
   }
 
-  if (!snapExists) {
+  const syncTask = (async () => {
+    const userPath = `users/${uid}`;
+    const userRef = doc(db, 'users', uid);
+
+    const safeRole: OperatorRole =
+      roleOverride === 'office_billing' || roleOverride === 'it_support'
+        ? roleOverride
+        : 'field_lead';
+
+    const safeDisplayName = clampString(
+      displayNameOverride || user.displayName || user.email?.split('@')[0],
+      120,
+      'RedBud Operator'
+    );
+    const safeEmail = clampString(user.email, 160, 'operator@redbudlawn.com');
+
+    let snapExists = false;
     try {
-      await setDoc(userRef, {
-        uid,
-        email: safeEmail,
-        displayName: safeDisplayName,
-        operatorRole: safeRole,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      });
+      const snap = await getDoc(userRef);
+      snapExists = snap.exists();
     } catch (error) {
-      handleFirestoreError(error, OperationType.CREATE, userPath);
+      handleFirestoreError(error, OperationType.GET, userPath);
     }
-  } else if (displayNameOverride) {
-    try {
-      await updateDoc(userRef, {
-        displayName: safeDisplayName,
-        updatedAt: serverTimestamp(),
-      });
-    } catch (error) {
-      handleFirestoreError(error, OperationType.UPDATE, userPath);
+
+    if (!snapExists) {
+      try {
+        await setDoc(userRef, {
+          uid,
+          email: safeEmail,
+          displayName: safeDisplayName,
+          operatorRole: safeRole,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        });
+      } catch (error) {
+        handleFirestoreError(error, OperationType.CREATE, userPath);
+      }
+    } else if (displayNameOverride) {
+      try {
+        await updateDoc(userRef, {
+          displayName: safeDisplayName,
+          updatedAt: serverTimestamp(),
+        });
+      } catch (error) {
+        handleFirestoreError(error, OperationType.UPDATE, userPath);
+      }
     }
-  }
+  })().finally(() => {
+    inFlightUserProfileSync.delete(uid);
+  });
+
+  inFlightUserProfileSync.set(uid, syncTask);
+  return syncTask;
 }
 
 /**

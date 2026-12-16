@@ -1,21 +1,25 @@
 {
-	"appId": "com.redbudlawn.hub",
-	"appName": "RedBud Lawn Hub",
-	"webDir": "dist",
-	"server": {
-		"androidScheme": "https",
-		"cleartext": true,
-		"allowNavigation": [
-			"*.run.app",
-			"script.google.com",
-			"*.googleapis.com",
-			"*.open-meteo.com"
-		]
-	},
-	"android": {
-		"backgroundColor": "#14532d",
-		"allowMixedContent": true,
-		"captureInput": true,
-		"webContentsDebuggingEnabled": true
-	}
+  "appId": "com.redbudlawn.hub",
+  "appName": "RedBud Lawn Hub",
+  "webDir": "dist",
+  "server": {
+    "url": "https://ais-pre-zpq43twnhwfohpcfksfnaf-312125042498.us-west1.run.app",
+    "androidScheme": "https",
+    "cleartext": false,
+    "allowNavigation": [
+      "ais-pre-zpq43twnhwfohpcfksfnaf-312125042498.us-west1.run.app",
+      "*.run.app",
+      "*.firebaseapp.com",
+      "*.googleapis.com",
+      "accounts.google.com",
+      "script.google.com",
+      "*.open-meteo.com"
+    ]
+  },
+  "android": {
+    "backgroundColor": "#14532d",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": true
+  }
 }
